@@ -17,8 +17,12 @@ CLOUDFLARE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 
 def generate_cloudflare_image(prompt):
 
-    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID")
-    api_token = os.getenv("CLOUDFLARE_API_TOKEN")
+    try:
+        account_id = st.secrets.get("CLOUDFLARE_ACCOUNT_ID") or os.getenv("CLOUDFLARE_ACCOUNT_ID")
+        api_token = st.secrets.get("CLOUDFLARE_API_TOKEN") or os.getenv("CLOUDFLARE_API_TOKEN")
+    except Exception:
+        account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+        api_token = os.getenv("CLOUDFLARE_API_TOKEN")
 
     if not account_id or not api_token:
         raise ValueError(
@@ -264,7 +268,10 @@ Before sending a Pashto answer, silently review its spelling, grammar, flow,
 and naturalness, then correct awkward sentences.
 """
 
-api_key = os.getenv("GROQ_API_KEY")
+try:
+    api_key = st.secrets.get("GROQ_API_KEY") or os.getenv("GROQ_API_KEY")
+except Exception:
+    api_key = os.getenv("GROQ_API_KEY")
 
 if not api_key:
     st.error("GROQ_API_KEY is missing. Please configure your API key.")
