@@ -1,0 +1,9 @@
+﻿.streamlit/secrets.toml
+.env
+venv/
+__pycache__/
+*.pyc
+chat_history.json
+saib_memory.json
+*_backup.py
+*_before_fix.py
